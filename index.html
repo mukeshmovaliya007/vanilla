@@ -1,0 +1,52 @@
+<html>
+
+<head>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <div class="keys">
+        <div data-key="67" class="key">
+            <kbd>C</kbd>
+            <span class="sound">Clap</span>
+        </div>
+        <div data-key="66" class="key">
+            <kbd>B</kbd>
+            <span class="sound">Boom</span>
+        </div>
+
+
+    </div>
+</body>
+<audio data-key="67" src="sounds/clap.mp3"></audio>
+<audio data-key="66" src="sounds/boom.mp3"></audio>
+
+</html>
+<script>
+
+    function playSound(e) {
+
+        console.log(e.keyCode);
+        const audio = document.querySelector(`audio[data-key="${e.keyCode}"]`);
+        const key = document.querySelector(`.key[data-key="${e.keyCode}"]`);
+        if (!audio) return; // stop the function
+        audio.currentTime = 0
+        audio.play();
+        console.log(e.keyCode, audio);
+        key.classList.add("playing");
+    }
+
+    function rmoeveTransition(e) {
+        if (e.propertyName !== 'transform') return;
+
+        this.classList.remove('playing');
+    }
+
+    const keys = document.querySelectorAll('.key');
+    keys.forEach(key => key.addEventListener('transitionend', rmoeveTransition));
+
+    window.addEventListener('keydown', playSound);
+    window.addEventListener('click', playSound);
+
+
+</script>
